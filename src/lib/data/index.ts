@@ -125,7 +125,7 @@ export const workExperience: WorkExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    degree: "M.S. in Computer Science (Part-Time)",
+    degree: "M.S. in Computer Science",
     university: "University of Texas at Austin",
     date: "Expected December 2029",
   },
