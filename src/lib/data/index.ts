@@ -81,8 +81,8 @@ export const workExperience: WorkExperienceItem[] = [
     date: "January 2024 - September 2026",
     location: "Houston, TX",
     description: [
-      "Drove the full-stack modernization of user management for a platform serving 1,000+ hospital-pharmacy sites, using Spring Boot and Ember.js to enable Okta integration across user onboarding, account administration, and role-based access control.",
-      "Automated Okta provisioning for 6,000+ users with Python scripts, building admin dashboards for migration tracking and failure recovery, reducing manual effort by 80%.",
+      "Drove the full-stack modernization of user management for a platform serving 1,000+ hospital-pharmacy sites, building Spring Boot REST APIs and Ember.js interfaces for Okta-integrated onboarding and role-based access control.",
+      "Automated Okta provisioning for 6,000+ users with Python scripts, developing admin dashboards for migration tracking and failure recovery, reducing manual effort by 80%.",
       "Cut auto-ordering runtime by 40% through N+1 query optimization and service-level caching, reducing redundant database fetches.",
       "Engineered a Google Cloud Pub/Sub consumer with idempotent processing to automate item synchronization across systems, eliminating manual cross-team coordination.",
       "Built an Apache POI-based Excel export service with configurable templates, powering 10+ report types and cutting new-report development time from days to hours.",
@@ -160,6 +160,6 @@ export const skills: SkillGroup[] = [
   },
   {
     name: "Cloud & DevOps",
-    skills: ["GCP", "AWS EC2", "Docker", "Git"],
+    skills: ["GCP", "Docker", "Git"],
   },
 ];
