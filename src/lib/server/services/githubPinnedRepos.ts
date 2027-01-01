@@ -18,6 +18,13 @@ const PINNED_REPOS_QUERY = `
             primaryLanguage {
               name
             }
+            repositoryTopics(first: 20) {
+              nodes {
+                topic {
+                  name
+                }
+              }
+            }
           }
         }
       }
@@ -28,7 +35,7 @@ const PINNED_REPOS_QUERY = `
 type PinnedReposQueryData = {
   user?: {
     pinnedItems?: {
-      nodes?: Array<PinnedRepo | null | Record<string, unknown>> | null;
+      nodes?: Array<RepoNode | null | Record<string, unknown>> | null;
     } | null;
   } | null;
 };
@@ -39,6 +46,12 @@ export type PinnedRepo = {
   url: string;
   stargazerCount: number;
   primaryLanguage: { name: string } | null;
+  topics: string[];
+};
+
+/** A repository as GitHub returns it, with topics still nested. */
+type RepoNode = Omit<PinnedRepo, "topics"> & {
+  repositoryTopics: { nodes: Array<{ topic: { name: string } }> };
 };
 
 export type GitHubPinnedReposResult =
@@ -50,7 +63,7 @@ function isValidGitHubLogin(login: string): boolean {
   return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(login);
 }
 
-function isPinnedRepo(node: unknown): node is PinnedRepo {
+function isRepoNode(node: unknown): node is RepoNode {
   if (node === null || typeof node !== "object") return false;
   const n = node as Record<string, unknown>;
   return (
@@ -61,7 +74,8 @@ function isPinnedRepo(node: unknown): node is PinnedRepo {
     (n.primaryLanguage === null ||
       (typeof n.primaryLanguage === "object" &&
         n.primaryLanguage !== null &&
-        typeof (n.primaryLanguage as { name?: unknown }).name === "string"))
+        typeof (n.primaryLanguage as { name?: unknown }).name === "string")) &&
+    Array.isArray((n.repositoryTopics as { nodes?: unknown } | undefined)?.nodes)
   );
 }
 
@@ -113,7 +127,10 @@ export async function getGitHubPinnedRepos(): Promise<GitHubPinnedReposResult> {
   try {
     const data = await client.request<PinnedReposQueryData>(PINNED_REPOS_QUERY, { login });
     const nodes = data.user?.pinnedItems?.nodes ?? [];
-    const projects = nodes.filter(isPinnedRepo);
+    const projects = nodes.filter(isRepoNode).map(({ repositoryTopics, ...repo }) => ({
+      ...repo,
+      topics: repositoryTopics.nodes.map((node) => node.topic.name),
+    }));
     return { ok: true, projects };
   } catch (err: unknown) {
     if (err instanceof ClientError) {
