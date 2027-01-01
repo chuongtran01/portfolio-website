@@ -25,12 +25,14 @@ export default function EducationSection() {
                 </h3>
                 <p className="mt-1 text-foreground/85">
                   {edu.degree}
-                  {edu.gpa && (
-                    <span className="text-foreground/70">
-                      {" "}
-                      · {edu.gpa.replace(/^GPA:\s*/, "GPA ")}
-                    </span>
-                  )}
+                  {[...(edu.honors ?? []), edu.gpa?.replace(/^GPA:\s*/, "GPA ")]
+                    .filter(Boolean)
+                    .map((item) => (
+                      <span key={item} className="text-foreground/70">
+                        {" "}
+                        · {item}
+                      </span>
+                    ))}
                 </p>
               </div>
             </div>

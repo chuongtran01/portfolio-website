@@ -26,6 +26,7 @@ type EducationItem = {
   university: string;
   date: string;
   gpa?: string;
+  honors?: string[];
 };
 
 type WorkExperienceItem = {
@@ -132,7 +133,7 @@ export const education: EducationItem[] = [
   {
     degree: "B.S. in Computer Science, Minor in Mathematics",
     university: "University of Houston",
-    gpa: "Summa Cum Laude",
+    honors: ["Summa Cum Laude"],
     date: "December 2023",
   },
 ];
