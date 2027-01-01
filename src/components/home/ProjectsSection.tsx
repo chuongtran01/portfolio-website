@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -9,16 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import MotionSection from "@/components/home/MotionSection";
-import {
-  getGitHubPinnedRepos,
-  type PinnedRepo,
-} from "@/lib/server/services/githubPinnedRepos";
-
-/** The repo's topics, or its main language when it has none. */
-function projectTags({ primaryLanguage, topics }: PinnedRepo) {
-  if (topics.length > 0) return topics;
-  return primaryLanguage ? [primaryLanguage.name] : [];
-}
+import { getGitHubPinnedRepos } from "@/lib/server/services/githubPinnedRepos";
 
 async function ProjectList() {
   const result = await getGitHubPinnedRepos();
@@ -66,14 +56,10 @@ async function ProjectList() {
               {project.description}
             </p>
           )}
-          {projectTags(project).length > 0 && (
-            <ul className="flex flex-wrap gap-2">
-              {projectTags(project).map((tag) => (
-                <li key={tag}>
-                  <Badge variant="secondary">{tag}</Badge>
-                </li>
-              ))}
-            </ul>
+          {project.primaryLanguage && (
+            <p className="text-sm font-medium text-foreground/70">
+              {project.primaryLanguage.name}
+            </p>
           )}
         </article>
       ))}
