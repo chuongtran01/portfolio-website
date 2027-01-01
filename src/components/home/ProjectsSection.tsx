@@ -14,11 +14,10 @@ import {
   type PinnedRepo,
 } from "@/lib/server/services/githubPinnedRepos";
 
-/** The repo's topics, led by its main language unless a topic already names it. */
+/** The repo's topics, or its main language when it has none. */
 function projectTags({ primaryLanguage, topics }: PinnedRepo) {
-  const language = primaryLanguage?.name;
-  if (!language || topics.includes(language.toLowerCase())) return topics;
-  return [language, ...topics];
+  if (topics.length > 0) return topics;
+  return primaryLanguage ? [primaryLanguage.name] : [];
 }
 
 async function ProjectList() {
