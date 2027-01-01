@@ -132,7 +132,7 @@ export const education: EducationItem[] = [
   {
     degree: "B.S. in Computer Science, Minor in Mathematics",
     university: "University of Houston",
-    gpa: "GPA: 3.9",
+    gpa: "Summa Cum Laude",
     date: "December 2023",
   },
 ];
